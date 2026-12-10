@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085101-704A-JahariAlikhaniSquareFriendshipOddRealRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or refute the assertion that for every positive odd integer $n$ and every $x\\in\\mathbb{R}$ with $x\\ne 0$, the domination polynomial of $F_{4,n}$ satisfies $D(F_{4,n},x)\\ne 0$.",
+          "title": "Real domination roots of square friendship graphs with an odd petal count (Jahari–Alikhani, Conjecture 1)",
+          "value": "The conjecture asks whether a nonzero real domination root can occur when the number of four-cycles sharing the hub is odd."
+        },
+        "zh": {
+          "statement": "证明或否证下列断言。对每个正奇整数 $n$ 和每个满足 $x\\ne 0$ 的实数 $x\\in\\mathbb{R}$，$F_{4,n}$ 的支配多项式均满足 $D(F_{4,n},x)\\ne 0$。",
+          "title": "奇数个四元环构成的广义友谊图没有非零实支配根（Jahari–Alikhani 猜想 1）",
+          "value": "这个猜想考察共用一个顶点的四元环个数为奇数时，支配多项式能否有非零实根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Somayeh Jahari",
+          "Saeid Alikhani"
+        ],
+        "locator": "arXiv:1501.05856v1, §2, Conjecture 1, printed and PDF p. 6. 第 2 节猜想 1，印刷页码与 PDF 页码均为第 6 页。",
+        "path": "README.md",
+        "prior_credit": "Jahari and Alikhani gave the recurrence in Theorem 4 and posed Conjecture 1. TrureTuring contributors gave the cited written proof and recorded an independent Lean scratch proof. Jahari 与 Alikhani 在定理 4 给出递推式，并提出猜想 1。所引 TrureTuring 记录载有书面证明和独立的 Lean 临时验证。",
+        "revision": "652a168734949fa7690c79bb9462ac8734792b6f",
+        "sha256": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb"
+      },
+      "state": "preparing",
+      "target_digest": "0741968c2b5129033e322d82bafeb04dfbbb62b475ba69a2ef3b3c4eaaf599c8"
+    }
+  }
 }
