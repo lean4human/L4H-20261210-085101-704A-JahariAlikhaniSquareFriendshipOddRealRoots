@@ -24,6 +24,30 @@
           "value": "这个猜想考察共用一个顶点的四元环个数为奇数时，支配多项式能否有非零实根。"
         }
       },
+      "review": {
+        "boundary_cases": "Odd n includes n = 1, whose graph is C₄, and excludes n = 0. The conclusion covers positive and negative real inputs under x ≠ 0.",
+        "correspondence": {
+          "conclusion": "A domination root is a zero of D(F₄,ₙ,x). The conclusion dominationEval n x ≠ 0 states exactly the absence of each candidate nonzero real root.",
+          "correspondence": "The center and petal adjacency give F₄,ₙ, the powerset filter implements closed neighborhoods, and grouping the subset weights by cardinality gives the paper's coefficients.",
+          "definitions": "Section 2, pp. 2–3 and Figure 2 specify the shared vertex and four-cycle petals. Section 1, pp. 1–2 defines closed-neighborhood domination, its counting polynomial and its roots.",
+          "hypotheses": "The README's positive odd integer n is represented by n : ℕ with Odd n. Every real x satisfying x ≠ 0 is included, on either side of zero.",
+          "reviewer": "site-review-Mm50cq8y1z4svkFTXAuLgOTRgIG0KUvZIfpq2FLPwOA",
+          "scope": "The statement is the original Conjecture 1. The same-page questions about even triangle flowers and square-flower root bounds, and the p. 7 limiting-root conjecture, have their own scopes.",
+          "source_statement": "ArXiv:1501.05856v1, §2, printed and PDF p. 6, Conjecture 1 quantifies over all odd natural petal counts and excludes every nonzero real domination root of F₄,ₙ."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the graph and evaluator directly. The source recurrence and the later scratch theorem are literature context and play no role in forming its proposition.",
+        "domains": "The petal count is a natural number. Each graph has the finite vertex type Option (Fin n × Fin 3), the polynomial argument and value are real, and subset cardinalities are natural exponents.",
+        "evidence": {
+          "audit_sha256": "b04e4c9d75c534f4fac391423af52a706df8221493a82395e69339d4aef06901",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3342018c85dd2e0431e98972285fa9256756f717fee29b76e70778f2e905b188"
+        },
+        "nonvacuity": "The choice n = 1 and x = 1 meets both hypotheses. The full vertex set is dominating and contributes a term to the polynomial for every graph in the target.",
+        "preparer": "site-publication-652a168734949fa7690c79bb9462ac8734792b6f",
+        "reviewer": "site-review-Mm50cq8y1z4svkFTXAuLgOTRgIG0KUvZIfpq2FLPwOA",
+        "source_sha256": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb",
+        "target_digest": "0741968c2b5129033e322d82bafeb04dfbbb62b475ba69a2ef3b3c4eaaf599c8"
+      },
       "source": {
         "authors": [
           "Somayeh Jahari",
@@ -35,7 +59,7 @@
         "revision": "652a168734949fa7690c79bb9462ac8734792b6f",
         "sha256": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0741968c2b5129033e322d82bafeb04dfbbb62b475ba69a2ef3b3c4eaaf599c8"
     }
   }
