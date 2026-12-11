@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the four vertices form C₄, the base graph in the paper's Theorem 4. A petal count of zero is outside the odd domain.",
+      "clause": "square-friendship-graph",
+      "conclusion": "All petals meet at the common hub. Distinct petal indices give disjoint triples and the adjacency test permits edges only within a petal or at the hub.",
+      "definitions": "For each i the adjacency cases give the cycle hub–(i,0)–(i,1)–(i,2)–hub. Index 1 is the vertex opposite the hub.",
+      "dependencies": "Mathlib's SimpleGraph supplies the symmetric, loopless graph structure. The vertex type and adjacency cases specify the family explicitly.",
+      "hypotheses": "The target assumes Odd n. The graph definition is available for every natural n and fixes the four-cycle length throughout.",
+      "nonvacuity": "The hub and the three vertices carrying index i give an actual four-cycle whenever i belongs to Fin n, in particular for the allowed count n = 1.",
+      "quantifiers": "The construction is uniform in n and gives a separate triple of vertices for each index i in Fin n.",
+      "scope_and_credit": "The source is Jahari and Alikhani, §2, pp. 2–3, definition of Fq,n and Figure 2 for q = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set meets the membership alternative everywhere. The empty subset fails the condition at the hub.",
+      "clause": "dominating-vertex-subsets",
+      "conclusion": "A subset passes the filter exactly when its closed neighborhood contains all vertices, matching the paper's N[S] = V.",
+      "definitions": "The disjunction of membership and adjacency to a chosen vertex is exactly membership in the closed neighborhood of the subset.",
+      "dependencies": "The filter uses Finset.univ.powerset and the adjacency predicate previously defined for the square friendship graph.",
+      "hypotheses": "The powerset of the finite universe supplies all candidate vertex subsets for the simple graph. The filter tests ordinary domination.",
+      "nonvacuity": "The full vertex set witnesses that the filter has a member for each n in the target, including the one-petal graph.",
+      "quantifiers": "Every vertex v is checked for each candidate finite subset. For any v outside the subset, the condition requires a neighbor w inside the subset.",
+      "scope_and_credit": "Closed-neighborhood domination is the convention in Jahari and Alikhani, §1, p. 1, and applies to the square flower defined in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph has a hub, so a dominating set has positive cardinality. Each summand consequently vanishes at zero, which is outside the conjecture's input hypothesis.",
+      "clause": "domination-polynomial-evaluation",
+      "conclusion": "The Lean finite sum is D(F₄,ₙ,x) evaluated at the chosen real argument. The identical expression underlies the two language versions.",
+      "definitions": "The coefficient d(G,i) in the paper counts dominating subsets of size i. Grouping x raised to the subset cardinality by this cardinality recovers the coefficient formula.",
+      "dependencies": "The evaluator relies on the graph adjacency, the powerset filter, finite summation and real powers with natural exponents.",
+      "hypotheses": "Each summand uses one genuine dominating subset, as selected by the powerset filter using closed-neighborhood domination.",
+      "nonvacuity": "The full vertex set contributes once at degree 3n+1. It supplies a positive summand at x = 1, an allowed real argument.",
+      "quantifiers": "For each natural n and real x the sum ranges over all dominating vertex subsets and the exponent is the natural cardinality of that subset.",
+      "scope_and_credit": "The source for the counting polynomial is §1, pp. 1–2. The recurrence in Theorem 4 is an additional result about the same polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes the smallest admissible count n = 1 and both signs of x. The hypotheses exclude zero petal count, even petal counts and the real input zero.",
+      "clause": "odd-real-root-assertion",
+      "conclusion": "The direction is the original nonvanishing assertion. A proof has type wishpool_target_prop. A disproof has type ¬ wishpool_target_prop and can be derived from a counterexample.",
+      "definitions": "A domination root is an input where the ordinary domination polynomial evaluates to zero. The frozen evaluator uses the square-flower graph and its actual dominating subsets.",
+      "dependencies": "The proposition depends on Mathlib and the frozen graph and evaluator. A later matching theorem could discharge the proposition after a graph and evaluator correspondence is established in Lean.",
+      "hypotheses": "Odd n is equivalent to the README's positive odd count because a natural odd number is positive. The hypothesis on x is precisely real nonzero input.",
+      "nonvacuity": "The admissible pair n = 1 and x = 1 witnesses that the quantifiers and hypotheses impose a genuine proof obligation.",
+      "quantifiers": "Every natural n with Odd n and every real x with x ≠ 0 are bound universally in the same order as the paper's Conjecture 1.",
+      "scope_and_credit": "The two paper authors posed Conjecture 1 on p. 6. The fixed TrureTuring record separately describes a later proof for the full graph-based polynomial.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3342018c85dd2e0431e98972285fa9256756f717fee29b76e70778f2e905b188",
+  "repository": "lean4human/L4H-20261210-085101-704A-JahariAlikhaniSquareFriendshipOddRealRoots",
+  "reviewer_operation": "site-review-Mm50cq8y1z4svkFTXAuLgOTRgIG0KUvZIfpq2FLPwOA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full assertion of Conjecture 1 in arXiv:1501.05856v1, §2, p. 6. The four linked clauses account for the square flower of §2, the closed-neighborhood domination and coefficient formula of §1, and the universal nonvanishing for odd natural n and nonzero real x on p. 6. The minimum admitted count is one. The manuscript's proof and disproof interfaces refer to the same frozen proposition and its negation. The even triangle question, the suggested even square analogue, the modulus-bound question and the limiting-root conjecture concern separate assertions.",
+  "source_digest": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb",
+  "target_id": "proposition"
+}

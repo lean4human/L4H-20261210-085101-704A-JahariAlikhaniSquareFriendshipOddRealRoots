@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The finite simple graph $F_{4,n}$ consists of $n$ copies of the four-cycle $C_4$ that share one vertex and are otherwise disjoint.",
+      "id": "square-friendship-graph",
+      "lean_fragment": "def JahariAlikhaniSquareFriendship.graph (n : ℕ) :\n    SimpleGraph (Option (Fin n × Fin 3)) where\n  Adj u v :=\n    match u, v with\n    | none, none => False\n    | none, some (_, j) => j ≠ 1\n    | some (_, j), none => j ≠ 1\n    | some (i, j), some (k, l) =>\n        i = k ∧ ((j = 1 ∧ l ≠ 1) ∨ (l = 1 ∧ j ≠ 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex subset $S$ dominates this graph if each vertex either belongs to $S$ or has a neighbor in $S$.",
+      "id": "dominating-vertex-subsets",
+      "lean_fragment": "  let dominatingSets := Finset.univ.powerset.filter\n    (fun S : Finset (Option (Fin n × Fin 3)) =>\n      ∀ v, v ∈ S ∨ ∃ w ∈ S, (JahariAlikhaniSquareFriendship.graph n).Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary domination polynomial counts each dominating subset once.\n\n$$\nD(F_{4,n},x)=\\sum_{S\\text{ dominates }F_{4,n}} x^{|S|}.\n$$",
+      "id": "domination-polynomial-evaluation",
+      "lean_fragment": "  exact ∑ S ∈ dominatingSets, x ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute the assertion that for every positive odd integer $n$ and every $x\\in\\mathbb{R}$ with $x\\ne 0$, the domination polynomial of $F_{4,n}$ satisfies $D(F_{4,n},x)\\ne 0$.",
+      "id": "odd-real-root-assertion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → ∀ x : ℝ, x ≠ 0 →\n    JahariAlikhaniSquareFriendship.dominationEval n x ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-652a168734949fa7690c79bb9462ac8734792b6f",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the shared-vertex four-cycles, counts their closed-neighborhood dominating subsets, and states nonvanishing at every nonzero real input for every odd petal count.",
+      "credit": "Somayeh Jahari and Saeid Alikhani posed Conjecture 1 in arXiv:1501.05856v1. The cited TrureTuring record separately credits a later written argument and an end-to-end scratch Lean verification.",
+      "motivation": "The paper's computations pose an all-odd question about the real zeros of the graph's domination polynomial. A graph-based formalization fixes the counting convention and the family on which that question is asked.",
+      "statement": "Prove or refute the assertion that for every positive odd integer $n$ and every $x\\in\\mathbb{R}$ with $x\\ne 0$, the domination polynomial of $F_{4,n}$ satisfies $D(F_{4,n},x)\\ne 0$.",
+      "title": "Real domination roots of square friendship graphs with an odd petal count (Jahari–Alikhani, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限简单图表示共顶点的四元环，按闭邻域计数支配集，并断言对每个奇自然数瓣数和每个非零实数，支配多项式的取值均非零。",
+      "credit": "Somayeh Jahari 与 Saeid Alikhani 在 arXiv:1501.05856v1 提出猜想 1。所引 TrureTuring 记录记载了后续的书面论证和临时 Lean 验证。",
+      "motivation": "论文在计算四元环友谊图的支配多项式后，提出适用于任意奇数个四元环的实根猜想。形式化明确了图的构造、支配条件和计数口径。",
+      "statement": "证明或否证下列断言。对每个正奇整数 $n$ 和每个满足 $x\\ne 0$ 的实数 $x\\in\\mathbb{R}$，$F_{4,n}$ 的支配多项式均满足 $D(F_{4,n},x)\\ne 0$。",
+      "title": "奇数个四元环构成的广义友谊图没有非零实支配根（Jahari–Alikhani 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085101-704A-JahariAlikhaniSquareFriendshipOddRealRoots",
+  "review_scope": {
+    "boundary_cases": "Odd n includes n = 1, whose graph is C₄, and excludes n = 0. The conclusion covers positive and negative real inputs under x ≠ 0.",
+    "correspondence": {
+      "conclusion": "A domination root is a zero of D(F₄,ₙ,x). The conclusion dominationEval n x ≠ 0 states exactly the absence of each candidate nonzero real root.",
+      "correspondence": "The center and petal adjacency give F₄,ₙ, the powerset filter implements closed neighborhoods, and grouping the subset weights by cardinality gives the paper's coefficients.",
+      "definitions": "Section 2, pp. 2–3 and Figure 2 specify the shared vertex and four-cycle petals. Section 1, pp. 1–2 defines closed-neighborhood domination, its counting polynomial and its roots.",
+      "hypotheses": "The README's positive odd integer n is represented by n : ℕ with Odd n. Every real x satisfying x ≠ 0 is included, on either side of zero.",
+      "reviewer": "site-review-Mm50cq8y1z4svkFTXAuLgOTRgIG0KUvZIfpq2FLPwOA",
+      "scope": "The statement is the original Conjecture 1. The same-page questions about even triangle flowers and square-flower root bounds, and the p. 7 limiting-root conjecture, have their own scopes.",
+      "source_statement": "ArXiv:1501.05856v1, §2, printed and PDF p. 6, Conjecture 1 quantifies over all odd natural petal counts and excludes every nonzero real domination root of F₄,ₙ."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the graph and evaluator directly. The source recurrence and the later scratch theorem are literature context and play no role in forming its proposition.",
+    "domains": "The petal count is a natural number. Each graph has the finite vertex type Option (Fin n × Fin 3), the polynomial argument and value are real, and subset cardinalities are natural exponents.",
+    "nonvacuity": "The choice n = 1 and x = 1 meets both hypotheses. The full vertex set is dominating and contributes a term to the polynomial for every graph in the target.",
+    "preparer": "site-publication-652a168734949fa7690c79bb9462ac8734792b6f",
+    "reviewer": "site-review-Mm50cq8y1z4svkFTXAuLgOTRgIG0KUvZIfpq2FLPwOA",
+    "source_sha256": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb",
+    "target_digest": "0741968c2b5129033e322d82bafeb04dfbbb62b475ba69a2ef3b3c4eaaf599c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Somayeh Jahari",
+      "Saeid Alikhani"
+    ],
+    "locator": "arXiv:1501.05856v1, §2, Conjecture 1, printed and PDF p. 6. 第 2 节猜想 1，印刷页码与 PDF 页码均为第 6 页。",
+    "path": "README.md",
+    "prior_credit": "Jahari and Alikhani gave the recurrence in Theorem 4 and posed Conjecture 1. TrureTuring contributors gave the cited written proof and recorded an independent Lean scratch proof. Jahari 与 Alikhani 在定理 4 给出递推式，并提出猜想 1。所引 TrureTuring 记录载有书面证明和独立的 Lean 临时验证。",
+    "revision": "652a168734949fa7690c79bb9462ac8734792b6f",
+    "sha256": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb"
+  },
+  "source_digest": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb",
+  "sources": {
+    "README.md": {
+      "sha256": "75828a10f35d26a52f486e89aab589c786c0c05991b7245b84bcf8b364c860cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The hub is none. In each petal the vertex with index 1 is opposite the hub. -/\ndef JahariAlikhaniSquareFriendship.graph (n : ℕ) :\n    SimpleGraph (Option (Fin n × Fin 3)) where\n  Adj u v :=\n    match u, v with\n    | none, none => False\n    | none, some (_, j) => j ≠ 1\n    | some (_, j), none => j ≠ 1\n    | some (i, j), some (k, l) =>\n        i = k ∧ ((j = 1 ∧ l ≠ 1) ∨ (l = 1 ∧ j ≠ 1))\n  symm.symm := by\n    rintro (_ | ⟨i, j⟩) (_ | ⟨k, l⟩) h\n    · exact h\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.elim Or.inr Or.inl⟩\n  loopless.irrefl := by\n    rintro (_ | ⟨i, j⟩) h\n    · exact h\n    · exact h.2.elim (fun hj => hj.2 hj.1) (fun hj => hj.2 hj.1)\n\n/-- Evaluate the domination polynomial by counting all dominating vertex subsets. -/\nnoncomputable def JahariAlikhaniSquareFriendship.dominationEval (n : ℕ) (x : ℝ) : ℝ := by\n  classical\n  let dominatingSets := Finset.univ.powerset.filter\n    (fun S : Finset (Option (Fin n × Fin 3)) =>\n      ∀ v, v ∈ S ∨ ∃ w ∈ S, (JahariAlikhaniSquareFriendship.graph n).Adj v w)\n  exact ∑ S ∈ dominatingSets, x ^ S.card\n\n/-- Jahari and Alikhani, arXiv:1501.05856v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → ∀ x : ℝ, x ≠ 0 →\n    JahariAlikhaniSquareFriendship.dominationEval n x ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "0741968c2b5129033e322d82bafeb04dfbbb62b475ba69a2ef3b3c4eaaf599c8"
+  },
+  "target_id": "proposition"
+}
